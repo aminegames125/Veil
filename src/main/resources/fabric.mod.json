@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "veil",
+  "version": "${version}",
+  "name": "Veil",
+  "description": "Normal doors. Impossible shortcuts. Permission-gated seamless passages built on Immersive Portals.",
+  "authors": ["threefour"],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/veil/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "me.threefour.veil.client.VeilDataGenerator"
+    ],
+    "client": [
+      "me.threefour.veil.client.VeilClient"
+    ],
+    "main": [
+      "me.threefour.veil.Veil"
+    ]
+  },
+  "mixins": [
+    "veil.mixins.json",
+    {
+      "config": "veil.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "imm_ptl_core": "*"
+  }
+}
